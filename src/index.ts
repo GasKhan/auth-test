@@ -1,6 +1,7 @@
 import express, { Express, Request, Response, NextFunction } from 'express';
 import dotenv from 'dotenv';
 import pool from './config/database';
+import { authRouter } from './routes/auth';
 
 dotenv.config();
 
@@ -9,6 +10,8 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use('/auth', authRouter);
 
 app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'Hello World' });
