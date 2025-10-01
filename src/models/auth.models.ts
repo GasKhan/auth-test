@@ -8,6 +8,7 @@ import {
   removeRefreshToken,
   storeRefreshToken,
 } from '../services/token-storage.service';
+import { RowDataPacket } from 'mysql2';
 
 export const signin = async (loginData: LoginData, deviceId: string) => {
   try {
@@ -83,5 +84,21 @@ export const logout = async (id: string, deviceId: string) => {
     await removeRefreshToken(id, deviceId);
   } catch (err) {
     console.error(err);
+  }
+};
+
+export const getInfo = async (
+  email: string
+): Promise<RowDataPacket & { id: number }> => {
+  try {
+    const result = await pool.query<(RowDataPacket & { id: number })[]>(
+      `SELECT id FROM users
+      WHERE email = ?`,
+      [email]
+    );
+    return result[0][0];
+  } catch (err) {
+    console.error(err);
+    throw new Error('Error while gettig user info');
   }
 };

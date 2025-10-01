@@ -22,7 +22,9 @@ export const authMiddleware = (
       console.error('Unexpected string payload');
       throw new Error('Unexpected string payload');
     }
-    next(decoded as JwtPayload);
+
+    req.body = { sub: decoded.sub };
+    next();
   } catch (err) {
     console.error(err);
   }
