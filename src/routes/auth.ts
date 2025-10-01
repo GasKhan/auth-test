@@ -1,5 +1,4 @@
 import express, { Router } from 'express';
-import pool from '../config/database';
 import { signinController } from '../controllers/auth.controller';
 
 export const authRouter: Router = express.Router();
