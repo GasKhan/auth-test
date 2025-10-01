@@ -1,4 +1,3 @@
-import { verify } from 'crypto';
 import redis from 'redis';
 
 const redisClient = redis.createClient();

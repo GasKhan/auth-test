@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import jwt, { JwtPayload } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 
 export const authMiddleware = (
   req: Request,
@@ -26,6 +26,6 @@ export const authMiddleware = (
     req.body = { sub: decoded.sub };
     next();
   } catch (err) {
-    console.error(err);
+    next(err);
   }
 };
