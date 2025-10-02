@@ -54,7 +54,7 @@ export const getFileController = async (
 ) => {
   try {
     const { id } = req.params;
-    if (id) next(new BadRequestError('Id wasnt provided'));
+    if (!id) next(new BadRequestError('Id wasnt provided'));
 
     const fileData = await getFile(+id);
     res.json(fileData);
@@ -70,7 +70,7 @@ export const downloadFileController = async (
 ) => {
   try {
     const { id } = req.params;
-    if (id) next(new BadRequestError('Id wasnt provided'));
+    if (!id) next(new BadRequestError('Id wasnt provided'));
 
     const file = await getFile(+id);
     if (!file) next(new NotFoundError('File not found'));
@@ -91,7 +91,7 @@ export const deleteFileController = async (
 ) => {
   try {
     const { id } = req.params;
-    if (id) next(new BadRequestError('Id wasnt provided'));
+    if (!id) next(new BadRequestError('Id wasnt provided'));
 
     const file = await getFile(+id);
     if (!file) next(new NotFoundError('File not found'));
@@ -113,7 +113,7 @@ export const updateFileController = async (
   try {
     const { file } = req.body;
     const { id } = req.params;
-    if (id) next(new BadRequestError('Id wasnt provided'));
+    if (!id) next(new BadRequestError('Id wasnt provided'));
 
     const oldFile = await getFile(+id);
     if (!file) next(new NotFoundError('File not found'));

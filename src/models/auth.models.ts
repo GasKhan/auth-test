@@ -13,8 +13,8 @@ import { BadRequestError, NotAuthorizedError } from '../errors/custom-errors';
 
 export const signin = async (loginData: LoginData, deviceId: string) => {
   const [rows, fields] = await pool.query<UserDataRow[]>(
-    `SELECT * FROM users WHERE id = ?`,
-    [loginData.id]
+    `SELECT * FROM users WHERE email = ?`,
+    [loginData.email]
   );
   if (rows.length === 0) throw new BadRequestError('Incorrect request data');
 
@@ -27,7 +27,7 @@ export const signin = async (loginData: LoginData, deviceId: string) => {
   if (!isSamePassword) throw new BadRequestError('Incorrect request data');
 
   const tokens = generateTokens({ email: userData.email });
-  await storeRefreshToken(loginData.id, deviceId, tokens.refreshToken);
+  await storeRefreshToken(loginData.email, deviceId, tokens.refreshToken);
 
   return tokens;
 };
@@ -46,15 +46,11 @@ export const refreshTokens = async (refreshToken: string, deviceId: string) => {
 };
 
 export const signup = async (userData: UserData, deviceId: string) => {
-  const hashedPassword = bcrypt.hash(
-    userData.password,
-    process.env.SALT_OR_ROUNDS || 10
-  );
+  const hashedPassword = await bcrypt.hash(userData.password, 10);
 
   await pool.query(
-    `INSERT INTO users ( name, email, password)
-      VALUES(?,?,?)
-      `,
+    `INSERT INTO users (name, email, password)
+    VALUES (?, ?, ?)`,
     [userData.name, userData.email, hashedPassword]
   );
 

@@ -3,8 +3,8 @@ import { FileFullRawData, FileRawData, FileType } from '../types/file.type';
 
 export const upload = async (fileData: FileType) => {
   const result = await pool.query(
-    `INSERT INTO files ( name, extension, path, mime_type, size )
-      VALUES(?,?,?,?)  
+    `INSERT INTO files (name, extension, path, mime_type, size)
+      VALUES (?, ?, ?, ?, ?)
       `,
     [
       fileData.name,
@@ -23,10 +23,7 @@ export const getFileList = async (
 ): Promise<FileRawData[]> => {
   const offset = listSize * page;
   const result = await pool.query<FileRawData[]>(
-    `SELECT id, name, extension 
-      FROM files
-      LIMIT=? OFFSET=?
-      `,
+    'SELECT id, name, extension FROM files LIMIT ? OFFSET ?',
     [listSize, offset]
   );
   return result[0];
